@@ -38,6 +38,8 @@ public class KindergartenDemoSeeder implements ApplicationRunner {
     private static final String TEACHER_TWO_EMAIL = "marko.teacher@demo.kindergarten.test";
     private static final String PARENT_ONE_EMAIL = "mila.parent@demo.kindergarten.test";
     private static final String PARENT_TWO_EMAIL = "ivan.parent@demo.kindergarten.test";
+    private static final List<String> DEMO_ACCOUNT_EMAILS = List.of(
+            ADMIN_EMAIL, TEACHER_ONE_EMAIL, TEACHER_TWO_EMAIL, PARENT_ONE_EMAIL, PARENT_TWO_EMAIL);
 
     private final KindergartenRepository kindergartens;
     private final AppUserRepository users;
@@ -81,10 +83,13 @@ public class KindergartenDemoSeeder implements ApplicationRunner {
     public void run(ApplicationArguments args) {
         var existingAdmin = users.findByEmailIgnoreCase(ADMIN_EMAIL);
         if (existingAdmin.isPresent()) {
-            AppUser admin = existingAdmin.get();
-            admin.setPasswordHash(passwordEncoder.encode(demoPassword));
-            admin.setStatus(AppUser.Status.ACTIVE);
-            users.saveAndFlush(admin);
+            for (String email : DEMO_ACCOUNT_EMAILS) {
+                users.findByEmailIgnoreCase(email).ifPresent(user -> {
+                    user.setPasswordHash(passwordEncoder.encode(demoPassword));
+                    user.setStatus(AppUser.Status.ACTIVE);
+                });
+            }
+            users.flush();
             return;
         }
 

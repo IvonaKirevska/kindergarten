@@ -16,7 +16,7 @@ $env:SPRING_PROFILES_ACTIVE = "dev"
 
 `JWT_SECRET` is required and must be at least 32 bytes. Keep it private and use a stable secret across application instances. The checked-in test configuration uses a separate test-only key.
 
-The development seeder runs only with the `dev` profile and creates one kindergarten, an admin, two teachers, two parents, two classes, four children, and sample meals, naps, and daily notes. It skips creating duplicate sample data if the demo admin already exists, but resets that demo admin's password and status to the configured demo values on each dev startup. It does not erase other existing data.
+The development seeder runs only with the `dev` profile and creates one kindergarten, an admin, two teachers, two parents, two classes, four children, and sample meals, naps, and daily notes. It skips creating duplicate sample data if the demo admin already exists, but resets the password and status of all existing demo accounts to the configured demo values on each dev startup. It does not erase other existing data.
 
 Demo accounts all use `KindergartenDemo123!` by default:
 

@@ -28,6 +28,20 @@ Demo accounts all use `KindergartenDemo123!` by default:
 
 Set `DEMO_SEED_PASSWORD` before starting the app to choose a different demo password. This seeder and its default credentials are for local testing only; do not activate the `dev` profile in production.
 
+## React frontend
+
+The responsive React app lives in the separate `frontend` folder. Start the backend on port `8080`, then in another terminal run:
+
+```powershell
+cd frontend
+npm install
+npm run dev
+```
+
+Open the local URL printed by Vite (usually `http://localhost:5173`). The frontend proxies `/api` requests to `http://localhost:8080`. To use another backend address, copy `frontend/.env.example` to `frontend/.env` and set `VITE_API_PROXY_TARGET`.
+
+The frontend includes sign-in, child lists, and daily meals, sleep, and notes. Access tokens are refreshed and rotated automatically when an API request returns `401`; tokens are kept for the current browser tab only.
+
 ## Authentication
 
 Send credentials to `POST /api/auth/login` to receive a short-lived JWT access token and a 30-day refresh token. Send the refresh token to `POST /api/auth/refresh` to rotate it; the previous token is revoked. `POST /api/auth/logout` revokes the submitted refresh token. Only a hash of each refresh token is stored.
